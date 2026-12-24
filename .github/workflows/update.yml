@@ -1,0 +1,26 @@
+name: Atualizar dados
+on:
+  schedule: [{cron: "*/10 * * * *"}]   # o GitHub costuma atrasar alguns minutos
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: dados, cancel-in-progress: false}
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Coletar dados públicos
+        run: python scripts/build_snapshot.py
+      - name: Publicar na branch data (1 commit, sem histórico, sem deploy)
+        run: |
+          cd out
+          git init -q
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git checkout -q -b data
+          git add data.json
+          git commit -q -m "dados $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data

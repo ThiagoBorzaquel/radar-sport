@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Sport — jogos, tabelas, notícias e negócios do esporte (futebol, NBA, NFL, tênis, F1)</title>
+<meta name="description" content="Placar e calendário de futebol (Brasileirão, Libertadores, Champions, seleções, MLS), NBA, NFL, tênis, F1 e UFC, com tabelas, notícias, filtros por times e campeonatos e o mercado financeiro do esporte: ações de clubes, mídia, marcas e ETFs.">
+<meta name="keywords" content="placar ao vivo, tabela do Brasileirão, Libertadores, Champions League, NBA, NFL, tênis, Fórmula 1, UFC, ações de clubes, finanças do esporte, SAF">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0b1a12">
+<link rel="canonical" href="https://radar-sport.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Radar Sport — esporte e mercado em tempo real"><meta property="og:description" content="Jogos, tabelas, notícias e o lado financeiro do esporte. Filtre por time, país e campeonato."><meta property="og:url" content="https://radar-sport.vercel.app/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Sport","url":"https://radar-sport.vercel.app/","inLanguage":"pt-BR","description":"Agregador de jogos, tabelas, notícias e dados financeiros do esporte, com fontes públicas."}</script>
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--tx:#0e1b14;--mu:#5c6f64;--bd:#d9e4dc;--up:#0a8f4e;--dn:#d62f3f;--ac:#0e7a43;--lv:#e5352b}
+:root[data-theme=dark]{--bg:#0b1a12;--card:#12251a;--tx:#e8f3ec;--mu:#8fa89a;--bd:#21382a;--up:#2ed17f;--dn:#ff5d6c;--ac:#3fd27f;--lv:#ff5448}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding:0 14px}header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}.logo{font-weight:800;font-size:19px}.logo b{color:var(--ac)}.sp{flex:1}.st{font-size:12px;color:var(--mu)}
+button,input,select{font:inherit;color:var(--tx)}.btn{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px}nav a,.chips button{white-space:nowrap;border:1px solid var(--bd);border-radius:99px;padding:5px 13px;background:none;cursor:pointer}nav a.on,.chips button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+h1{font-size:22px;margin:18px 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:20px 0 8px}h3{font-size:14px;margin:16px 0 6px}
+.fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:12px 0 6px}input,select{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
+.my{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.my input{width:200px}.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:13px}.chip i{cursor:pointer;font-style:normal}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.k,.box,.news{background:var(--card);border:1px solid var(--bd);border-radius:12px}.k{padding:12px}.k span{font-size:12px;color:var(--mu);display:block}.k b{font-size:20px}.k small{display:block;font-size:12px}.box{padding:4px 12px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:18px}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.m{display:grid;grid-template-columns:92px 1fr auto 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.m:last-child{border:0}.m .ts{font-size:12px;color:var(--mu)}
+.tm{display:flex;gap:6px;align-items:center}.tm.r{justify-content:flex-end;text-align:right}.tm img{width:20px;height:20px;object-fit:contain}.tm.win{font-weight:700}.sc{min-width:54px;text-align:center}
+.lv{color:var(--lv)}.m.live{background:rgba(229,53,43,.06)}.sub{grid-column:1/-1;font-size:12px;color:var(--mu)}@media(max-width:560px){.m{grid-template-columns:70px 1fr auto 1fr;font-size:13px}}
+.it{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd)}.it:last-child{border:0}.it:hover{background:var(--bg)}.it a{flex:1}.meta{font-size:12px;color:var(--mu);margin-top:2px}.tag{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;background:var(--bg);border:1px solid var(--bd);margin-right:4px}
+.f{background:none;border:0;cursor:pointer;opacity:.35;font-size:17px}.f.on{opacity:1;color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:6px 5px;border-bottom:1px solid var(--bd);text-align:right}th:nth-child(2),td:nth-child(2){text-align:left}th:first-child,td:first-child{text-align:center;width:30px}.sc2{overflow-x:auto}td img{width:18px;height:18px;vertical-align:middle;margin-right:6px}
+.up{color:var(--up)}.dn{color:var(--dn)}svg.sp2{width:70px;height:26px}.ban{background:var(--card);border:1px dashed var(--bd);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mu);margin:10px 0}
+footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="top"><a href="#home" class="logo">⚽ Radar <b>Sport</b></a><span class="sp"></span><span class="st" id="stt">carregando…</span><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div><nav id="nav"></nav></div></header>
+<main class="w" id="app"></main>
+<footer class="w">Radar Sport agrega dados públicos de terceiros (ESPN, Yahoo Finance, RSS e Google News). Podem ter atraso, falhas ou diferenças de horário; confira nas fontes oficiais. Os links levam às fontes originais. Informações financeiras são apenas informativas e não constituem recomendação de investimento. O site não promove apostas.</footer>
+<script>
+const RAW="https://raw.githubusercontent.com/ThiagoBorzaquel/radar-sport/data/data.json",INT=300;
+const SECS={home:"Início",jogos:"Jogos",tabelas:"Tabelas",noticias:"Notícias",mercado:"Mercado e negócios"};
+const SP={futebol:"⚽ Futebol",basquete:"🏀 Basquete",nfl:"🏈 NFL",tenis:"🎾 Tênis",f1:"🏎️ Fórmula 1",mma:"🥊 UFC/MMA",nhl:"🏒 NHL",mlb:"⚾ MLB"},STL={todos:"Todos",in:"Ao vivo",hoje:"Hoje",pre:"Próximos",post:"Resultados"};
+const $=id=>document.getElementById(id);let D={leagues:[],matches:[],standings:{},cal:{},quotes:[],indices:[],news:[]},LG={},sec="home",F={sp:"",cty:"",lg:""},MY=[],ST="todos",qs="",tp="todos",fav=[],left=INT,TB="";
+try{const s=JSON.parse(localStorage.getItem("rs")||"{}");F=s.F||F;MY=s.MY||[];fav=s.fav||[]}catch(e){}
+const save=()=>{try{localStorage.setItem("rs",JSON.stringify({F,MY,fav}))}catch(e){}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),url=u=>/^https?:\/\//.test(u||"")?esc(u):"#",img=u=>/^https?:\/\//.test(u||"")?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:"";
+const f2=(x,d=2)=>x==null||!isFinite(x)?"—":Number(x).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}),pc=x=>x==null||!isFinite(x)?"—":(x>=0?"▲ ":"▼ ")+f2(Math.abs(x))+"%",cl=x=>x>=0?"up":"dn";
+const when=d=>new Date(d).toLocaleString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(".",""),isToday=d=>new Date(d).toDateString()==new Date().toDateString();
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"agora":m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"};
+const none=t=>`<p class="st" style="padding:12px 0">${t||"Sem dados no momento."}</p>`;
+function spark(a,up){if(!a||a.length<2)return"";const lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;return`<svg class="sp2" viewBox="0 0 70 26"><polyline fill="none" stroke="var(--${up?"up":"dn"})" stroke-width="1.6" points="${a.map((v,i)=>(i/(a.length-1)*70).toFixed(1)+","+(24-(v-lo)/r*22).toFixed(1)).join(" ")}"/></svg>`}
+const lgOk=id=>{const l=LG[id];return !!l&&(!F.sp||l.sp==F.sp)&&(!F.cty||l.cty==F.cty)&&(!F.lg||l.id==F.lg)};
+const myOk=t=>!MY.length||MY.some(x=>t.includes(x)),txt=m=>(m.h?m.h.n+" "+m.a.n:"")+" "+(m.ev||"")+" "+(m.fights||[]).map(f=>f.a+" "+f.b).join(" ")+" "+(m.pod||[]).join(" ");
+function fbar(my){const L=D.leagues,sps=[...new Set(L.map(l=>l.sp))],ct=[...new Set(L.filter(l=>!F.sp||l.sp==F.sp).map(l=>l.cty))].sort(),lgs=L.filter(l=>(!F.sp||l.sp==F.sp)&&(!F.cty||l.cty==F.cty)),o=(a,v,t)=>`<option value="${esc(a)}"${a==v?" selected":""}>${esc(t)}</option>`;
+ return`<div class="fb"><select id="fsp">${o("",F.sp,"Todos os esportes")+sps.map(s=>o(s,F.sp,SP[s]||s)).join("")}</select><select id="fcty">${o("",F.cty,"Todos os países/regiões")+ct.map(c=>o(c,F.cty,c)).join("")}</select><select id="flg">${o("",F.lg,"Todos os campeonatos")+lgs.map(l=>o(l.id,F.lg,l.n)).join("")}</select></div>`
+ +(my?`<div class="my"><span class="st">Meus times/atletas:</span>${MY.map((t,i)=>`<span class="chip">${esc(t)}<i data-rm="${i}">×</i></span>`).join("")}<input id="mt" placeholder="Adicionar (ex.: Flamengo, Lakers)"><button class="btn" id="ma">+</button>${MY.length?`<label class="st"><input type="checkbox" id="mo" ${F.only?"checked":""} style="width:auto"> só os meus</label>`:""}</div>`:"")}
+const rowT=m=>{const live=m.s=="in",done=m.s=="post",sc=x=>x.sc!=null&&x.sc!==""?esc(x.sc):"",w=x=>done&&x.w?" win":"";
+ return`<div class="m${live?" live":""}"><span class="ts">${live?`<b class="lv">● ${esc(m.st||"Ao vivo")}</b>`:m.s=="pre"?when(m.d):esc(m.st||"Fim")}</span><span class="tm r${w(m.h)}">${esc(m.h.n)} ${img(m.h.l)}</span><b class="sc">${m.s=="pre"?"×":sc(m.h)+" – "+sc(m.a)}</b><span class="tm${w(m.a)}">${img(m.a.l)} ${esc(m.a.n)}</span>${m.note?`<span class="sub">${esc(m.note)}</span>`:""}</div>`},
+rowN=m=>{const live=m.s=="in",w=x=>m.s=="post"&&x.w?" win":"";return`<div class="m${live?" live":""}"><span class="ts">${live?`<b class="lv">● ${esc(m.st||"Ao vivo")}</b>`:m.s=="pre"?when(m.d):esc(m.st||"Fim")}</span><span class="tm r${w(m.h)}">${esc(m.h.n)}</span><b class="sc">${m.s=="pre"?"×":esc(m.h.sc||"")+" / "+esc(m.a.sc||"")}</b><span class="tm${w(m.a)}">${esc(m.a.n)}</span><span class="sub">${esc([m.ev,m.gp,m.rd].filter(Boolean).join(" · "))}</span></div>`},
+rowF=m=>`<div class="m"><span class="ts">${when(m.d)}</span><span class="tm" style="grid-column:2/-1"><b>${esc(m.ev)}</b></span><span class="sub">${esc(m.v||"")} ${m.s=="post"&&m.pod.length?"· 🏆 "+m.pod.map(esc).join(", "):"· "+esc(m.st||"")}${(m.ses||[]).length?"<br>"+m.ses.map(s=>`${esc(s.t)} ${s.d?when(s.d):""}`).join(" · "):""}</span></div>`,
+rowM=m=>`<div class="m"><span class="ts">${when(m.d)}</span><span class="tm" style="grid-column:2/-1"><b>${esc(m.ev)}</b></span><span class="sub">${esc(m.v||"")}${(m.fights||[]).map(f=>`<br>${f.w=="a"?"<b>"+esc(f.a)+"</b>":esc(f.a)} × ${f.w=="b"?"<b>"+esc(f.b)+"</b>":esc(f.b)}`).join("")}</span></div>`;
+const rowOf=m=>m.fights?rowM(m):m.ses?rowF(m):m.ev?rowN(m):rowT(m);
+const mOk=m=>lgOk(m.lg)&&(!F.only||myOk(txt(m).toLowerCase()))&&(!qs||txt(m).toLowerCase().includes(qs.toLowerCase()))&&(ST=="todos"||(ST=="in"?m.s=="in":ST=="hoje"?isToday(m.d):m.s==ST));
+const ord=(a,b)=>{const k=m=>m.s=="in"?0:m.s=="pre"?1:2,x=k(a),y=k(b);return x-y||(a.s=="post"?new Date(b.d)-new Date(a.d):new Date(a.d)-new Date(b.d))};
+function byLg(list,max){return D.leagues.map(l=>{const L=list.filter(m=>m.lg==l.id).sort(ord).slice(0,max||40);return L.length?`<h3>${esc(l.n)} <span class="tag">${esc(l.cty)}</span></h3><div class="box">${L.map(rowOf).join("")}</div>`:""}).join("")}
+const calHTML=()=>{const ids=Object.keys(D.cal||{}).filter(lgOk);return ids.map(id=>`<h3>Calendário · ${esc((LG[id]||{}).n)}</h3><div class="box">${D.cal[id].map(c=>`<div class="m" style="grid-template-columns:130px 1fr"><span class="ts">${c.s?new Date(c.s).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}):""}${c.e&&c.e!=c.s?" – "+new Date(c.e).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}):""}</span><span>${esc(c.n)}</span></div>`).join("")}</div>`).join("")};
+const nOk=n=>{const t=n.title.toLowerCase();if(F.sp&&!n.tags.includes(F.sp))return false;if(F.lg&&!n.tags.includes(F.lg))return false;
+ if(F.cty){const ids=D.leagues.filter(l=>l.cty==F.cty).map(l=>l.id);if(!(ids.some(i=>n.tags.includes(i))||(F.cty=="Brasil"&&n.tags.includes("br"))))return false}
+ if(F.only&&!myOk(t))return false;if(qs&&!t.includes(qs.toLowerCase()))return false;return tp=="todos"||(tp=="fav"?fav.includes(n.url):n.tags.includes(tp))};
+const newsHTML=(f,max)=>{const L=D.news.filter(f).slice(0,max||40);return L.map(n=>`<div class="it"><a href="${url(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta">${n.tags.includes("negocios")?'<span class="tag">💼 Negócios</span>':""}${esc(n.source)} · ${ago(n.ts)}</div></a><button class="f ${fav.includes(n.url)?"on":""}" data-f="${esc(n.url)}" aria-label="Salvar">★</button></div>`).join("")||none("Nenhuma notícia encontrada.")};
+const qrows=g=>D.quotes.filter(q=>q.group==g).map(q=>`<tr><td></td><td><b>${esc(q.sym)}</b> <span class="st">${esc(q.name)}</span></td><td>${f2(q.price)}</td><td class="${cl(q.p1d)}">${pc(q.p1d)}</td><td class="${cl(q.p1m)}">${pc(q.p1m)}</td><td>${spark(q.spark,q.p1m>=0)}</td></tr>`).join("");
+const S={
+home(){const live=D.matches.filter(m=>m.s=="in"),hoje=D.matches.filter(m=>m.s=="pre"&&isToday(m.d)),ix=(D.indices||[])[0],pick=a=>a.filter(m=>MY.length?myOk(txt(m).toLowerCase()):1);
+ return`<h1>Esporte e mercado em tempo real</h1><p class="st">Jogos, tabelas, notícias e o lado financeiro do esporte. Fontes públicas, atualização a cada 10 minutos.</p><div class="grid" style="margin-top:12px"><div class="k"><span>Jogos ao vivo</span><b>${live.length}</b></div><div class="k"><span>Jogos hoje (a começar)</span><b>${hoje.length}</b></div><div class="k"><span>Campeonatos monitorados</span><b>${D.leagues.length}</b></div>${ix?`<div class="k"><span>Índice Radar Sport (dia)</span><b class="${cl(ix.p1d)}">${pc(ix.p1d)}</b><small class="st">${ix.n} ativos do setor · 1 mês ${pc(ix.p1m)}</small></div>`:""}</div>
+ <div class="cols"><section><h2>Ao vivo agora</h2>${live.length?byLg(pick(live),8):none("Nenhum jogo ao vivo no momento.")}<h2>Próximos jogos de hoje</h2>${hoje.length?byLg(pick(hoje),6):none("Sem mais jogos hoje.")}</section><aside><h2>Manchetes</h2><div class="news">${newsHTML(n=>1,8)}</div><h2>Negócios do esporte</h2><div class="news">${newsHTML(n=>n.tags.includes("negocios"),6)}</div></aside></div>`},
+jogos(){const L=D.matches.filter(mOk);return`<h1>Jogos</h1>${fbar(1)}<div class="chips">${Object.entries(STL).map(([k,v])=>`<button data-st="${k}" class="${k==ST?"on":""}">${v}</button>`).join("")}<input type="search" id="q" placeholder="Buscar time, atleta ou evento…" value="${esc(qs)}" style="max-width:260px"></div><div id="ml">${byLg(L)||none()}${calHTML()}</div>`},
+tabelas(){const ids=D.leagues.filter(l=>D.standings[l.id]&&(!F.sp||l.sp==F.sp)&&(!F.cty||l.cty==F.cty)),cur=F.lg&&D.standings[F.lg]?F.lg:(ids[0]||{}).id,l=LG[cur];
+ return`<h1>Tabelas e classificação</h1>${fbar(0)}${!cur?none("Sem tabela para o filtro escolhido."):`<h3>${esc(l.n)} <span class="tag">${esc(l.cty)}</span></h3>`+D.standings[cur].map(g=>{const r=g.rows,hs=r.some(x=>x.pts!=null),hd=r.some(x=>x.d!=null);
+  return`${g.n?`<h2>${esc(g.n)}</h2>`:""}<div class="box sc2"><table><tr><th>#</th><th>Time</th><th>J</th><th>V</th>${hd?"<th>E</th>":""}<th>D</th>${hs?"<th>SG</th><th>Pts</th>":"<th>%</th>"}</tr>${r.map(x=>`<tr${MY.some(t=>x.t.toLowerCase().includes(t))?' style="background:rgba(63,210,127,.12)"':""}><td>${x.r}</td><td>${img(x.lg)}${esc(x.t)}</td><td>${f2(x.gp,0)}</td><td>${f2(x.w,0)}</td>${hd?`<td>${f2(x.d,0)}</td>`:""}<td>${f2(x.l,0)}</td>${hs?`<td>${x.gd==null?"—":(x.gd>0?"+":"")+f2(x.gd,0)}</td><td><b>${f2(x.pts,0)}</b></td>`:`<td>${x.pct==null?"—":f2(x.pct*100,1)}</td>`}</tr>`).join("")}</table></div>`}).join("")}`},
+noticias(){return`<h1>Notícias</h1>${fbar(1)}<div class="chips">${[["todos","Todas"],["negocios","💼 Negócios e finanças"],["fav","★ Salvas"]].map(([k,v])=>`<button data-tp="${k}" class="${k==tp?"on":""}">${v}</button>`).join("")}<input type="search" id="q" placeholder="Buscar notícias…" value="${esc(qs)}" style="max-width:260px"></div><div class="news" id="nl">${newsHTML(nOk,80)}</div>`},
+mercado(){const gs=[...new Set(D.quotes.map(q=>q.group))];return`<h1>Mercado e negócios do esporte</h1><p class="st">Ações de clubes, ligas, mídia, marcas, apostas/dados e ETFs temáticos. Variação do último pregão e em 1 mês (Yahoo Finance, pode ter atraso).</p><div class="grid">${(D.indices||[]).map(i=>`<div class="k"><span>${esc(i.name)}</span><b class="${cl(i.p1d)}">${pc(i.p1d)}</b><small class="st">1 mês ${pc(i.p1m)} · ${i.n} ativos</small></div>`).join("")}</div>${gs.map(g=>`<h2>${esc(g)}</h2><div class="box sc2"><table><tr><th></th><th>Ativo</th><th>Preço</th><th>Dia</th><th>1 mês</th><th></th></tr>${qrows(g)}</table></div>`).join("")||none()}<h2>Notícias de negócios</h2><div class="news">${newsHTML(n=>n.tags.includes("negocios"),15)}</div>`}};
+function nav(){$("nav").innerHTML=Object.entries(SECS).map(([k,v])=>`<a href="#${k}" class="${k==sec?"on":""}">${v}</a>`).join("")}
+function render(){nav();$("app").innerHTML=(D.stale&&D.stale.length?`<div class="ban">Algumas seções estão com dados reaproveitados da última coleta: ${D.stale.map(esc).join(", ")}.</div>`:"")+S[sec]()}
+async function getData(){for(const u of [RAW+"?t="+Math.floor(Date.now()/3e5),"data/data.json"]){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j&&!j.error&&j.updated)return j}catch(e){}}return null}
+async function load(){const j=await getData();if(j){D=Object.assign({leagues:[],matches:[],standings:{},cal:{},quotes:[],indices:[],news:[]},j);LG={};D.leagues.forEach(l=>LG[l.id]=l)}left=INT;route()}
+function route(){const h=location.hash.slice(1);sec=SECS[h]?h:"home";render()}
+setInterval(()=>{left--;if(left<=0)load();if(D.updated){const m=Math.round((Date.now()-new Date(D.updated))/6e4);$("stt").textContent=`Dados de ${m<1?"agora":m+" min atrás"} · próxima checagem em ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`}},1000);
+const part=()=>{if(sec=="jogos"&&$("ml"))$("ml").innerHTML=(byLg(D.matches.filter(mOk))||none())+calHTML();else if(sec=="noticias"&&$("nl"))$("nl").innerHTML=newsHTML(nOk,80)};
+document.addEventListener("input",e=>{if(e.target.id=="q"){qs=e.target.value;part()}});
+document.addEventListener("change",e=>{const i=e.target.id;if(i=="fsp"){F.sp=e.target.value;F.cty="";F.lg=""}else if(i=="fcty"){F.cty=e.target.value;F.lg=""}else if(i=="flg")F.lg=e.target.value;else if(i=="mo")F.only=e.target.checked;else return;save();render()});
+function addMy(){const v=($("mt").value||"").trim().toLowerCase();if(v&&!MY.includes(v)){MY.push(v);F.only=true;save();render()}}
+document.addEventListener("click",e=>{const t=e.target,c=s=>t.closest(s);
+ if(c("#ma"))addMy();const r=c("[data-rm]");if(r){MY.splice(+r.dataset.rm,1);if(!MY.length)F.only=false;save();render()}
+ const s=c("[data-st]");if(s){ST=s.dataset.st;render()}const p=c("[data-tp]");if(p){tp=p.dataset.tp;render()}
+ const f=c("[data-f]");if(f){const u=f.dataset.f;fav=fav.includes(u)?fav.filter(x=>x!=u):[...fav,u];save();f.classList.toggle("on");if(tp=="fav")part()}});
+document.addEventListener("keydown",e=>{if(e.target.id=="mt"&&e.key=="Enter")addMy()});
+$("rf").onclick=load;$("th").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="dark"?"light":"dark"};
+document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";addEventListener("hashchange",route);load();
+</script>
+</body>
+</html>
